@@ -387,6 +387,118 @@ nav {
     font-weight: 700;
 }
 
+/* EMPHASIS AND CUSTOM-CONTACT ELEMENTS */
+
+.text-highlight {
+    color: var(--ink);
+    font-weight: 700;
+    background: linear-gradient(
+        transparent 58%,
+        rgba(233,161,91,.24) 58%
+    );
+    padding: 0 .12em;
+}
+
+.omni-notice {
+    margin-top: 20px;
+    padding: 20px 22px;
+    border: 1px solid rgba(233,161,91,.38);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    background: rgba(233,161,91,.07);
+}
+
+.omni-notice p {
+    max-width: 760px;
+    font-size: .94rem;
+    color: var(--ink);
+}
+
+.omni-notice strong {
+    color: var(--accent);
+}
+
+.omni-notice a {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--accent);
+    font-weight: 800;
+}
+
+.feature-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 15px;
+    padding: 6px 10px;
+    border-radius: 30px;
+    font-size: .65rem;
+    font-weight: 800;
+    letter-spacing: .09em;
+    line-height: 1.3;
+}
+
+.badge-custom {
+    color: #FFD3A5;
+    background: rgba(198,107,61,.17);
+    border: 1px solid rgba(198,107,61,.4);
+}
+
+.badge-planned {
+    color: var(--accent);
+    background: rgba(233,161,91,.09);
+    border: 1px solid rgba(233,161,91,.3);
+}
+
+.floating-contact {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    max-width: calc(100% - 32px);
+    padding: 13px 18px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 50px;
+    background: var(--accent);
+    color: var(--bg);
+    box-shadow: 0 10px 35px rgba(0,0,0,.32);
+    font-size: .82rem;
+    font-weight: 800;
+    transition:
+        transform .25s ease,
+        background .25s ease,
+        box-shadow .25s ease;
+    animation: contactPulse 3s ease-in-out infinite;
+}
+
+.floating-contact span {
+    font-size: 1.15rem;
+}
+
+.floating-contact:hover {
+    transform: translateY(-4px);
+    background: var(--ink);
+    box-shadow: 0 14px 40px rgba(0,0,0,.4);
+    animation: none;
+}
+
+@keyframes contactPulse {
+    0%, 100% {
+        box-shadow:
+            0 10px 35px rgba(0,0,0,.32),
+            0 0 0 0 rgba(233,161,91,.22);
+    }
+
+    50% {
+        box-shadow:
+            0 10px 35px rgba(0,0,0,.32),
+            0 0 0 8px rgba(233,161,91,0);
+    }
+}
+
 /* SECTION GENERAL */
 
 section {
@@ -776,6 +888,13 @@ footer {
         flex-direction: column;
         align-items: flex-start;
     }
+
+    .floating-contact {
+        right: 12px;
+        bottom: 12px;
+        padding: 11px 15px;
+        font-size: .74rem;
+    }
 }
 
 @media (max-width: 390px) {
@@ -853,8 +972,8 @@ footer {
             </h2>
 
             <p class="sale-description">
-                Meet OmniRoster, an offline-first organisational
-                management platform with biometric verification
+                Meet OmniRoster, an <span class="text-highlight">offline-first organisational
+                management platform</span> with biometric verification
                 and access-management capabilities. It helps
                 organisations manage identity, attendance and
                 controlled access in one practical system.
@@ -902,22 +1021,36 @@ footer {
             <p>
                 OmniRoster is being developed with room to grow
                 beyond everyday organisational management.
-                Organisations can discuss tailored variants and
-                integrations based on the way their workplaces operate.
+                Organisations can explore <span class="text-highlight">tailored variants,
+                specialised features and integrations</span> based on the way
+                their workplaces operate.
             </p>
 
-            <p style="margin-top:15px;">
-                The capabilities below describe planned expansion
-                paths and custom implementation possibilities.
-                They are not all included in the current release
-                or available as finished features today.
-            </p>
+            <div class="omni-notice">
+                <p>
+                    <strong>Quick clarification:</strong> The capabilities below
+                    represent possible expansion paths and custom implementations.
+                    <span class="text-highlight">They are not all included in the current
+                    release or available as finished features today.</span>
+                    They can, however, be discussed and developed as
+                    <strong>custom requests</strong>, subject to requirements,
+                    compatibility and project scope.
+                </p>
+
+                <a href="#contact">
+                    Have something in mind? Let's talk ↗
+                </a>
+            </div>
         </div>
 
         <div class="omni-vision-grid">
 
             <article class="omni-vision-card">
                 <div class="omni-card-icon">⌂</div>
+
+                <span class="feature-badge badge-custom">
+                    CUSTOM DEVELOPMENT
+                </span>
 
                 <h3>Multi-centre management</h3>
 
@@ -941,6 +1074,10 @@ footer {
             <article class="omni-vision-card">
                 <div class="omni-card-icon">⌘</div>
 
+                <span class="feature-badge badge-custom">
+                    CUSTOM INTEGRATION
+                </span>
+
                 <h3>Hardware and access integrations</h3>
 
                 <p>
@@ -958,6 +1095,10 @@ footer {
 
             <article class="omni-vision-card">
                 <div class="omni-card-icon">⇄</div>
+
+                <span class="feature-badge badge-custom">
+                    API INTEGRATION
+                </span>
 
                 <h3>Business software connections</h3>
 
@@ -977,6 +1118,10 @@ footer {
 
             <article class="omni-vision-card">
                 <div class="omni-card-icon">✳</div>
+
+                <span class="feature-badge badge-planned">
+                    PLANNED EXPANSION
+                </span>
 
                 <h3>AI-powered organisational assistance</h3>
 
@@ -998,21 +1143,21 @@ footer {
         </div>
 
         <div class="omni-deployment">
-            <h3>Configured around your organisation.</h3>
+            <h3>Your organisation. Your version of OmniRoster.</h3>
 
             <p>
-                Custom OmniRoster variants can be scoped around
-                your organisation's requirements. The proposed
+                Need something beyond the current release? We can discuss
+                a <span class="text-highlight">custom OmniRoster implementation</span>
+                around your organisation's requirements. The proposed
                 deployment model allows each client to have an
-                independently managed server environment, with
-                selected modules and integrations configured for
-                their needs. Requirements, compatibility, pricing
-                and delivery timelines are agreed before development
-                begins.
+                independently managed server environment, with selected
+                modules and integrations configured for their needs.
+                <span class="text-highlight">Requirements, compatibility,
+                pricing and delivery timelines are agreed before development begins.</span>
             </p>
 
             <a href="#contact">
-                Discuss a custom variant →
+                Discuss your custom OmniRoster ↗
             </a>
         </div>
 
@@ -1358,6 +1503,15 @@ footer {
 
     </div>
 </footer>
+
+<!-- FLOATING CUSTOM SOLUTION CTA -->
+
+<a href="#contact"
+   class="floating-contact"
+   aria-label="Contact Techlite about a custom solution">
+    <span>✳</span>
+    Need a custom solution? Let's talk ↗
+</a>
 
 </body>
 </html>
